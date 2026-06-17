@@ -6,6 +6,7 @@ class Home extends BaseController
 {
     public function index(): string
     {
-        return view('login');
+        // Esto busca en app/Views/landing/landing.php
+        return view('landing/landing');
     }
 }

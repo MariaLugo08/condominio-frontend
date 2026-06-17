@@ -1,20 +1,6 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar Sesión - Sistema de Condominio 🏢</title>
-  
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  
-  <style>
-    /* Asegura la simetría perfecta de la imagen en la pantalla dividida */
-    .object-fit-cover {
-      object-fit: cover;
-    }
-  </style>
-</head>
-<body class="bg-light">
+<?= $this->extend('template/auth_header') ?>
+
+<?= $this->section('content') ?>
 
 <section class="p-3 p-md-4 p-xl-5 vh-100 d-flex align-items-center">
   <div class="container">
@@ -25,9 +11,10 @@
             
             <div class="col-12 col-md-6">
               <img class="img-fluid rounded-start w-100 h-100 object-fit-cover" 
-                   loading="lazy" 
-                   src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&auto=format&fit=crop" 
-                   alt="Condominio Residencial">
+                   src="<?= base_url('images/edificio.jpg') ?>" 
+                   alt="Condominio Residencial" 
+                   style="min-height: 520px; object-position: center;" 
+                   loading="lazy">
             </div>
             
             <div class="col-12 col-md-6 d-flex align-items-center justify-content-center">
@@ -37,7 +24,7 @@
                   <div class="row">
                     <div class="col-12">
                       <div class="mb-4 text-center">
-                        <a href="#!">
+                        <a href="<?= base_url('/') ?>">
                           <img src="<?= base_url('images/agora.jpg') ?>" alt="Agora Logo" style="max-width: 200px; width: 100%; height: auto; border-radius: 8px;">
                         </a>
                         <h2 class="h5 text-center fw-bold text-dark mt-3">Sistema de Gestión de Condominios</h2>
@@ -46,26 +33,28 @@
                     </div>
                   </div>
 
-                  <form action="<?= base_url('login/autenticar') ?>" method="POST">
+                  <form action="<?= base_url('login/autenticar') ?>" method="POST" class="needs-validation" novalidate>
                     <div class="row gy-3 overflow-hidden">
                       
                       <div class="col-12">
-                        <div class="form-floating mb-3">
+                        <div class="form-floating mb-1">
                           <input type="email" class="form-control" name="correo" id="correo" placeholder="nombre@correo.com" required>
                           <label for="correo" class="form-label text-secondary">Correo Electrónico</label>
+                          <div class="invalid-feedback small ps-2">Por favor, ingresa tu correo electrónico corporativo o residencial.</div>
                         </div>
                       </div>
                       
                       <div class="col-12">
-                        <div class="form-floating mb-3">
+                        <div class="form-floating mb-1">
                           <input type="password" class="form-control" name="clave" id="clave" placeholder="Contraseña" required>
                           <label for="clave" class="form-label text-secondary">Contraseña</label>
+                          <div class="invalid-feedback small ps-2">Por favor, escribe la contraseña asociada a tu cuenta.</div>
                         </div>
                       </div>
                       
                       <div class="col-12">
                         <div class="form-check">
-                          <input class="form-check-input" type="checkbox" value="" name="recuerdame" id="recuerdame">
+                          <input class="form-check-input" type="checkbox" name="recuerdame" id="recuerdame">
                           <label class="form-check-label text-secondary small" for="recuerdame">
                             Mantener sesión iniciada
                           </label>
@@ -74,11 +63,17 @@
                       
                       <div class="col-12">
                         <div class="d-grid">
-                          <button class="btn btn-dark btn-lg fw-bold" type="submit">Ingresar</button>
+                          <button class="btn btn-agora btn-lg fw-bold" type="submit">Ingresar</button>
                         </div>
                       </div>
                     </div>
                   </form>
+
+                  <div class="col-12 text-center mt-3">
+                    <a href="<?= base_url('/') ?>" class="text-decoration-none text-muted small fw-semibold d-inline-flex align-items-center justify-content-center gap-1">
+                      ← Volver al inicio
+                    </a>
+                  </div>
                   
                   <div class="row">
                     <div class="col-12">
@@ -99,6 +94,6 @@
   </div>
 </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?= $this->endSection() ?>
+
+<?= $this->include('template/auth_footer') ?>
