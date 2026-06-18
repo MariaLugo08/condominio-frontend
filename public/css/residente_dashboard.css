@@ -1,0 +1,57 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F8FAFC;
+}
+
+.navbar-agora {
+    background-color: #ffffff;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.card-comunicado {
+    border: none;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-comunicado:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+.card-estado-cuenta {
+    border: none;
+    border-radius: 16px;
+    background-color: #0F172A; /* Azul Ágora Profundo */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.badge-urgente { 
+    background-color: rgba(220, 53, 69, 0.1); 
+    color: #DC3545; 
+}
+
+.badge-comunidad { 
+    background-color: rgba(217, 119, 6, 0.1); 
+    color: #D97706; 
+}
+
+.btn-acceso-rapido {
+    background-color: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: left;
+    transition: all 0.2s;
+    width: 100%;
+    font-weight: 500;
+    color: #0F172A;
+}
+
+.btn-acceso-rapido:hover {
+    border-color: #1E3A8A;
+    background-color: rgba(30, 58, 138, 0.02);
+    color: #1E3A8A;
+}

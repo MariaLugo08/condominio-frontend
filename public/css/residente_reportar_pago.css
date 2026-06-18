@@ -1,0 +1,44 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F8FAFC;
+}
+
+.navbar-agora {
+    background-color: #ffffff;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.brand-agora {
+    font-weight: 700;
+    color: #0F172A !important;
+}
+
+.card-agora-form {
+    border: none;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.dropzone-agora {
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    background-color: #F8FAFC;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dropzone-agora:hover {
+    border-color: #1E3A8A;
+    background-color: rgba(30, 58, 138, 0.01);
+}
+
+.btn-agora-primary {
+    background-color: #1E3A8A;
+    color: #ffffff;
+    border: none;
+}
+
+.btn-agora-primary:hover {
+    background-color: #0F172A;
+}
