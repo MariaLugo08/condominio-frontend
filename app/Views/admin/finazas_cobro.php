@@ -1,7 +1,10 @@
 <?php 
+    /**
+     * @file finanzas_cobro.php
+     * @description Formulario administrativo para la generación y cálculo indexado de expensas y facturaciones masivas.
+     */
     include 'comandos_cobro.php'; 
-    $pagina_actual = 'admin_finanzas_cobro'; // Conecta con public/css/admin_finanzas_cobro.css
-    include('../template/admin_header.php'); 
+    echo view('template/admin_header', ['pagina_actual' => 'admin_finanzas_cobro']); 
 ?>
 
 <main class="p-5" role="main">
@@ -16,11 +19,14 @@
                 </div>
             <?php endif; ?>
 
-            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+            <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 bg-white border border-light">
                 <div class="card-body">
                     <div class="text-center mb-4">
+                        <div class="feature-icon-admin mb-3 mx-auto">
+                            <i class="bi bi-receipt-cutoff text-white fs-2"></i>
+                        </div>
                         <h1 class="fw-bold h3 text-dark mb-2">Generar Cobro</h1>
-                        <p class="text-secondary small">Rellene los datos para efectuar la facturación masiva del mes.</p>
+                        <p class="text-secondary small">Rellene los datos para efectuar la facturación masiva del mes en curso.</p>
                     </div>
                     
                     <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="POST">
@@ -55,14 +61,14 @@
                         </div>
 
                         <div class="input-group mb-4">
-                            <span class="input-group-text bg-light text-secondary border-end-0" style="border-radius: 10px 0 0 10px;">$</span>
+                            <span class="input-group-text text-secondary border-end-0 input-group-icon-custom">$</span>
                             <div class="form-floating flex-grow-1">
-                                <input type="number" step="0.01" class="form-control border-start-0" id="monto_base" name="monto_base" placeholder="0.00" style="border-radius: 0 10px 10px 0;" required>
+                                <input type="number" step="0.01" class="form-control border-start-0 text-field-custom" id="monto_base" name="monto_base" placeholder="0.00" required>
                                 <label for="monto_base">Monto Base de Gastos Globales *</label>
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-agora-admin w-100 py-3 rounded-3 fw-medium fs-5 text-white shadow-sm">
+                        <button type="submit" class="btn btn-agora-admin w-100 py-3 rounded-pill fw-semibold text-white shadow">
                             <i class="bi bi-wallet2 me-2"></i> Efectuar Facturación Masiva
                         </button>
 
@@ -74,4 +80,6 @@
     </div>
 </main>
 
-<?php include('../template/admin_footer.php'); ?>
+<?php 
+    echo view('template/admin_footer'); 
+?>

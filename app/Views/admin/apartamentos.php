@@ -1,6 +1,10 @@
 <?php 
-    $pagina_actual = 'admin_apartamentos'; // Conecta con public/css/admin_apartamentos.css
-    include('../template/admin_header.php'); 
+    /**
+     * @file apartamentos.php
+     * @description Interfaz del Administrador para el modelado de la estructura inmobiliaria (Condominios y Unidades).
+     * @framework Renderizado dinámico de la cabecera compartida inyectando la hoja de estilos mediante la función nativa view().
+     */
+    echo view('template/admin_header', ['pagina_actual' => 'admin_apartamentos']); 
 ?>
 
 <main class="p-5" role="main">
@@ -13,28 +17,30 @@
             <button type="button" class="btn btn-agora-admin text-white rounded-pill px-4 py-2 small shadow-sm" data-bs-toggle="modal" data-bs-target="#Mcondominiotorre">
                 <i class="bi bi-building-add me-1"></i> Registrar Condominio
             </button>
-            <button type="button" class="btn btn-outline-primary rounded-pill px-4 py-2 small" data-bs-toggle="modal" data-bs-target="#Mbloqueapartamento">
+            <button type="button" class="btn btn-outline-agora-admin rounded-pill px-4 py-2 small" data-bs-toggle="modal" data-bs-target="#Mbloqueapartamento">
                 <i class="bi bi-door-open me-1"></i> Registrar Apartamento
             </button>
         </div>
     </div>
 
-    <section class="text-center py-5 bg-white rounded-4 shadow-sm border">
-        <i class="bi bi-houses text-muted display-4 mb-3 d-block"></i>
+    <section class="text-center py-5 bg-white rounded-4 shadow-sm border border-light content-hero-card">
+        <div class="feature-icon-admin mb-3 mx-auto">
+            <i class="bi bi-houses text-white fs-2"></i>
+        </div>
         <h2 class="h5 fw-bold text-dark mb-1">Módulo Inmobiliario Activo</h2>
-        <p class="text-secondary small mx-auto" style="max-width: 400px;">Utiliza los controles superiores para ingresar nuevos registros a la base de datos simulada del sistema.</p>
+        <p class="text-secondary small mx-auto" style="max-width: 400px;">Utiliza los controles superiores para ingresar nuevos registros a la base de datos del sistema.</p>
     </section>
 </main>
 
 <div class="modal fade" id="Mcondominiotorre" tabindex="-1" aria-labelledby="McondominiotorreLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 rounded-4 shadow">
-            <div class="modal-header border-bottom-0 pt-4 px-4">
-                <h5 class="modal-title fw-bold text-dark" id="McondominiotorreLabel">Nuevo Registro de Condominio</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-bottom-0 pt-4 px-4 modal-header-custom text-white rounded-top-4">
+                <h5 class="modal-title fw-bold" id="McondominiotorreLabel">🏢 Nuevo Registro de Condominio</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form action="" method="POST">
-                <div class="modal-body px-4">
+                <div class="modal-body px-4 pt-4">
                     <div class="form-floating mb-3">
                         <input type="text" class="form-control" id="condo-name" name="nombre_condo" required placeholder="Nombre">
                         <label for="condo-name">Nombre del Condominio / Torre *</label>
@@ -53,7 +59,7 @@
                     </div>
                 </div>
                 <div class="modal-footer border-top-0 pb-4 px-4">
-                    <button type="submit" class="btn btn-agora-admin text-white w-100 py-2.5 rounded-3 fw-medium">
+                    <button type="submit" class="btn btn-agora-admin text-white w-100 py-2.5 rounded-3 fw-medium shadow-sm">
                         <i class="bi bi-cloud-arrow-up me-1"></i> Guardar Condominio
                     </button>
                 </div>
@@ -64,13 +70,13 @@
 
 <div class="modal fade" id="Mbloqueapartamento" tabindex="-1" aria-labelledby="MbloqueapartamentoLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 rounded-4 shadow">
-            <div class="modal-header border-bottom-0 pt-4 px-4">
-                <h5 class="modal-title fw-bold text-dark" id="MbloqueapartamentoLabel">Nuevo Registro de Apartamento</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-bottom-0 pt-4 px-4 modal-header-custom text-white rounded-top-4">
+                <h5 class="modal-title fw-bold" id="MbloqueapartamentoLabel">🔑 Nuevo Registro de Apartamento</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form action="" method="POST">
-                <div class="modal-body px-4">
+                <div class="modal-body px-4 pt-4">
                     <div class="form-floating mb-3">
                         <input type="text" class="form-control" id="apto-num" name="numero_apto" required placeholder="Apartamento">
                         <label for="apto-num">Identificador / Número de Apartamento *</label>
@@ -89,7 +95,7 @@
                     </div>
                 </div>
                 <div class="modal-footer border-top-0 pb-4 px-4">
-                    <button type="submit" class="btn btn-agora-admin text-white w-100 py-2.5 rounded-3 fw-medium">
+                    <button type="submit" class="btn btn-agora-admin text-white w-100 py-2.5 rounded-3 fw-medium shadow-sm">
                         <i class="bi bi-cloud-arrow-up me-1"></i> Guardar Apartamento
                     </button>
                 </div>
@@ -98,4 +104,7 @@
     </div>
 </div>
 
-<?php include('../template/admin_footer.php'); ?>
+<?php 
+    // Inyección de cierre de etiquetas HTML y carga del helper JS modular
+    echo view('template/admin_footer'); 
+?>

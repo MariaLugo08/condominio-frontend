@@ -1,7 +1,15 @@
 <?php 
-    include 'comandos_cartelera.php';
-    $pagina_actual = 'admin_cartelera'; // Llama a public/css/admin_cartelera.css
-    include('../template/admin_header.php'); 
+    /**
+     * @file cartelera.php
+     * @description Vista del nivel de usuario Administrador para la gestión de anuncios.
+     * @framework Utiliza la función global view() para la carga de componentes de interfaz.
+     */
+
+    // Inclusión de la lógica de procesamiento de peticiones (controlador local/simulado)
+    include 'comandos_cartelera.php'; 
+    
+    // Renderizado de la cabecera común pasándole el identificador de página para inyección de estilos
+    echo view('template/admin_header', ['pagina_actual' => 'admin_cartelera']); 
 ?>
 
 <main class="p-5" role="main">
@@ -14,7 +22,7 @@
             <button type="button" class="btn btn-agora-admin text-white rounded-pill px-4 py-2 small shadow-sm" data-bs-toggle="modal" data-bs-target="#modalNuevoAnuncio">
                 <i class="bi bi-plus-lg me-1"></i> Añadir Anuncio
             </button>
-            <button type="button" class="btn btn-outline-secondary rounded-pill px-4 py-2 small" data-bs-toggle="modal" data-bs-target="#modalHistorial">
+            <button type="button" class="btn btn-outline-agora-admin rounded-pill px-4 py-2 small" data-bs-toggle="modal" data-bs-target="#modalHistorial">
                 <i class="bi bi-clock-history me-1"></i> Ver Historial
             </button>
         </div>
@@ -23,23 +31,33 @@
     <section class="row g-4" aria-label="Anuncios activos">
         <?php 
         $hay_activos = false;
-        foreach ($_SESSION['anuncios'] as $anuncio): 
-            if ($anuncio['estado'] === 'publicado'): 
-                $hay_activos = true;
+        
+        // Verificación del arreglo global de sesión para mitigar fallos en el ciclo iterativo
+        if (isset($_SESSION['anuncios']) && is_array($_SESSION['anuncios'])):
+            foreach ($_SESSION['anuncios'] as $anuncio): 
+                if ($anuncio['estado'] === 'publicado'): 
+                    $hay_activos = true;
         ?>
             <div class="col-12 col-md-6 col-lg-4">
-                <article class="card h-100 anuncio-card border-0 border-start border-warning border-3 shadow-sm bg-white rounded-4 overflow-hidden">
-                    <a href="?eliminar_id=<?= $anuncio['id'] ?>" class="btn-eliminar" title="Eliminar anuncio">&times;</a>
-                    <div class="card-body pt-4 pe-4">
-                        <h2 class="h5 fw-bold text-dark pe-3 mb-2"><?= htmlspecialchars($anuncio['titulo']) ?></h2>
-                        <p class="text-secondary small lh-base"><?= nl2br(htmlspecialchars($anuncio['descripcion'])) ?></p>
+                <article class="card h-100 anuncio-card border-0 border-start border-agora-accent border-3 shadow-sm bg-white rounded-4 overflow-hidden position-relative">
+                    
+                    <div class="card-body pt-4 pe-5 pb-4">
+                        <h2 class="h5 fw-bold text-dark mb-2"><?= htmlspecialchars($anuncio['titulo']) ?></h2>
+                        <p class="text-secondary small lh-base mb-0"><?= nl2br(htmlspecialchars($anuncio['descripcion'])) ?></p>
                     </div>
+
+                    <form action="" method="POST" class="position-absolute top-0 end-0 mt-2 me-2" onsubmit="return confirm('¿Seguro que deseas eliminar este anuncio?');">
+                        <input type="hidden" name="eliminar_id" value="<?= $anuncio['id'] ?>">
+                        <button type="submit" name="accion_eliminar" class="btn btn-eliminar-anuncio p-1" title="Eliminar anuncio">&times;</button>
+                    </form>
                 </article>
             </div>
         <?php 
-            endif; 
-        endforeach; 
+                endif; 
+            endforeach; 
+        endif;
 
+        // Renderizado alternativo en caso de ausencia de registros activos
         if (!$hay_activos): 
         ?>
             <div class="col-12 text-center py-5">
@@ -52,13 +70,13 @@
 
 <div class="modal fade" id="modalNuevoAnuncio" tabindex="-1" aria-labelledby="modalNuevoAnuncioLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 rounded-4 shadow">
-            <div class="modal-header border-bottom-0 pt-4 px-4">
-                <h5 class="modal-title fw-bold text-dark" id="modalNuevoAnuncioLabel">Publicar Nuevo Anuncio</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-bottom-0 pt-4 px-4 modal-header-custom text-white rounded-top-4">
+                <h5 class="modal-title fw-bold" id="modalNuevoAnuncioLabel">📢 Publicar Nuevo Anuncio</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form action="" method="POST">
-                <div class="modal-body px-4">
+                <div class="modal-body px-4 pt-4">
                     <div class="form-floating mb-3">
                         <input type="text" class="form-control" id="titulo" name="titulo" required placeholder="Título">
                         <label for="titulo">Título del Anuncio *</label>
@@ -69,7 +87,7 @@
                     </div>
                 </div>
                 <div class="modal-footer border-top-0 pb-4 px-4">
-                    <button type="submit" name="crear_anuncio" class="btn btn-agora-admin text-white w-100 py-2.5 rounded-3 fw-medium">
+                    <button type="submit" name="crear_anuncio" class="btn btn-agora-admin text-white w-100 py-2 rounded-3 fw-medium shadow-sm">
                         <i class="bi bi-send me-1"></i> Publicar en Cartelera
                     </button>
                 </div>
@@ -80,10 +98,10 @@
 
 <div class="modal fade" id="modalHistorial" tabindex="-1" aria-labelledby="modalHistorialLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content border-0 rounded-4 shadow">
-            <div class="modal-header border-bottom-0 pt-4 px-4">
-                <h5 class="modal-title fw-bold text-dark" id="modalHistorialLabel">Historial de Anuncios</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-bottom-0 pt-4 px-4 modal-header-custom text-white rounded-top-4">
+                <h5 class="modal-title fw-bold" id="modalHistorialLabel">📋 Historial de Anuncios</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body px-4">
                 <?php if (empty($_SESSION['anuncios'])): ?>
@@ -109,4 +127,6 @@
     </div>
 </div>
 
-<?php include('../template/admin_footer.php'); ?>
+<?php 
+    echo view('template/admin_footer'); 
+?>
